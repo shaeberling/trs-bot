@@ -1,6 +1,10 @@
 
 # Solenoid
 
+## Cables and connectors
+
+We will use 5.5x2.1 mm barrel connectors for power.
+
 ## Adafruit 413
 
 https://www.adafruit.com/product/413 (out of stock)

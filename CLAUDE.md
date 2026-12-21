@@ -9,7 +9,7 @@ keyboard, then play and win whatever supported game is running.
 
 ## Current state (Oct 2026)
 
-There's no code yet. What's here:
+The only code so far is test programs for the Pico. What's here:
 
 - `README.md`: the public face of the project. It has the goals, how it
   works, known challenges, the project's history from 2013 to 2027, and
@@ -28,6 +28,11 @@ There's no code yet. What's here:
   Toolchain, CMake + make), a minimal solenoid project, and flashing. On this
   machine the SDK is at `~/others/pico/pico-sdk` and `PICO_SDK_PATH` is set
   in `~/.zshenv`.
+- `PROTOCOL.md`: the USB serial protocol between the laptop and the Pico.
+- `src/solenoid-test`: minimal firmware that fires a solenoid.
+- `src/protocol-test`: firmware that implements `PROTOCOL.md` (`main.cpp`), a
+  test client (`client.py`, run with uv), and a simulated Pico that runs the
+  firmware on a Mac (`sim`). Build and run commands are in its `README.md`.
 - `LICENSE`: Apache 2.0.
 
 The repo is `github.com/shaeberling/trs-bot` (the user's friend's account).

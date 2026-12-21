@@ -1,6 +1,8 @@
 
 # Protocol between laptop and Pico
 
+## Communication
+
 We'll use USB serial. Round-trip latency is 1-2 ms (to be measured).
 
 On the Pico side we already enable `pico_enable_stdio_usb(... 1)`, so stdio goes
@@ -14,26 +16,30 @@ want to search that way.
 Rejected alternatives: Wi-Fi UDP (jitter is worse, Wi-Fi can be unreliable at a
 conference); hardware UART (more complex, but would free up USB).
 
-Each _channel_ in the protocol is a GPIO pin. This lets us re-map keys
-on the laptop side.
+## Protocol
+
+Each _pin_ in the protocol is a GPIO pin. This lets us re-map keys
+on the laptop side. Because of the way PWM works on the Pico, we'll use
+GPIO pins 0 to 15. There are higher pins available, but their PWM values
+overlap with those between 0 to 15.
 
 Each command or reply is an ASCII line. The command may be terminated by either
-0x0A or 0x0D. The reply will be terminated by 0x0A (see
-`stdio_set_translate_crlf`). Each line is a one-letter command followed by
-space-separated parameters.
+0x0A or 0x0D. The reply will be terminated by 0x0D 0x0A, so that it looks right
+in a serial terminal program; clients should ignore trailing whitespace. Each
+line is a one-letter command followed by space-separated parameters.
 
 Commands are:
 
-- `P <CHANNEL> <MS>`
-  - Press `CHANNEL` (set it to 1) for `MS` milliseconds. If the channel is
-    already down, keep it down and set it to release in `MS` milliseconds.
-    If `MS` is more than 250, clamp at 250. Replies `P`.
-- `R <CHANNEL>`
-  - Release (set to 0) channel `CHANNEL`. Replies `R <N>` where `N` is
-    the number of milliseconds it had been down, or -1 if it's not
-    currently down.
+- `P <PIN> <MS>`
+  - Press `PIN` for `MS` milliseconds. If the pin is already down, keep it down
+    and set it to release in `MS` milliseconds. If `MS` is more than 250, clamp
+    at 250. Replies `P`.
+- `R <PIN>`
+  - Release pin `PIN`. Replies `R <N>` where `N` is the number of milliseconds
+    it had been down, or -1 if it's not currently down.
 - `C`
-  - Clear (set to 0) all channels. Replies `C`.
+  - Clear all pins. Replies `C <COUNT>` where `COUNT` is the number of pins
+    released.
 - `S <PARAM> <VALUE>`
   - Set parameter `PARAM` to value `VALUE`. Parameters are listed below.
     Replies `S <VALUE>` with the previous value.
@@ -50,23 +56,26 @@ The Pico's response also includes:
 
 When pressing a key, the Pico will:
 
-- Perform peak-and-hold PWM (full PWM initially, then hold PWM to keep the key
-  pressed).
+- Perform peak-and-hold PWM: _full PWM_ initially, then a lower _hold PWM_ to
+  keep the key pressed.
 - Enforce a maximum hold time or duty-cycle limit, so nothing overheats.
 
 Also:
 
-- All keys are released on start-up and disconnect.
+- All keys are released on start-up and connection disconnect.
 
 ## Parameters
 
+See the source code for the default values for these parameters.
+
 - `PEAK_PWM`
-  - PWM value when initially pressing a key (0 to 255).
+  - PWM value when initially pressing a key, as a percentage (0 to 100).
 - `HOLD_PWM`
-  - PWM value when holding a key (0 to 255).
+  - PWM value when holding a key, as a percentage (0 to 100).
+- `PEAK_MS`
+  - Number of milliseconds to use `PEAK_PWM` before switching to `HOLD_PWM`.
 
 ## To do
 
 - Measure the round-trip latency.
-
 
