@@ -1,0 +1,15 @@
+
+- [ ] Measure force needed to push Model 1 key.
+  - Include spacebar.
+  - Where to get a Model 1?
+  - I think Arno has one, can we borrow it?
+- [ ] See how to mount solenoid.
+  - The two holes seem to be M3, but have almost no depth. They're 15 mm apart.
+  - 3D print something to hold it.
+  - Hold two of them over a keyboard, alternate keys.
+- [ ] Control Pico from computer.
+  - Investigate how this is done normally. Serial?
+  - Design protocol (see [PROTOCOL.md](PROTOCOL.md)).
+  - Write test Mac program.
+- [ ] Figure out which keys we need to cover.
+  - Do inventory of games.
