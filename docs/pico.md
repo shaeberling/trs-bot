@@ -181,6 +181,10 @@ re-runs CMake when `CMakeLists.txt` changes.
   Ctrl-A K), or `tio` (`brew install tio`), which reconnects by itself when the
   board reboots.
 
+  ```bash
+  tio /dev/tty.usb<TAB>
+  ```
+
 ## Notes
 
 - **Debugging:** the Raspberry Pi Debug Probe (~$12) plus Raspberry Pi's
